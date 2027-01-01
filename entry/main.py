@@ -98,7 +98,7 @@ def main():
                   file=sys.stderr)
     if receipt is None:
         receipt = EMBEDDED_RECEIPT
-    if not receipt:
+    if not isinstance(receipt, str) or not receipt.strip():
         print("no receipt yet: run live with WAYIN_ANSWER set",
               file=sys.stderr)
         return 1
